@@ -1,21 +1,6 @@
-variable "forgejo_url" {
-  description = "Base URL of the Forgejo instance"
-  type        = string
-}
-
 variable "location" {
   type    = string
   default = "australiaeast"
-}
-
-variable "forgejo_repo" {
-  type    = string
-  default = "bixing/azure-toplevel"
-}
-
-variable "forgejo_branch" {
-  type    = string
-  default = "main"
 }
 
 variable "rg_tfstate" {

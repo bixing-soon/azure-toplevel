@@ -11,9 +11,6 @@ resource "azurerm_resource_group" "resource_groups" {
 }
 
 locals {
-  issuer  = "${trimsuffix(var.forgejo_url, "/")}/api/actions"
-  subject = "repo:${var.forgejo_repo}:ref:refs/heads/${var.forgejo_branch}"
-
   rg_vnet  = azurerm_resource_group.resource_groups["rg-vnet"]
   rg_email = azurerm_resource_group.resource_groups["rg-email"]
   rg_gpu   = azurerm_resource_group.resource_groups["rg-gpu_vm"]
@@ -61,15 +58,6 @@ resource "azuread_application" "oidc" {
 resource "azuread_service_principal" "oidc" {
   for_each  = azuread_application.oidc
   client_id = each.value.client_id
-}
-
-resource "azuread_application_federated_identity_credential" "forgejo" {
-  for_each       = azuread_application.oidc
-  application_id = each.value.id
-  display_name   = "forgejo-${var.forgejo_branch}"
-  issuer         = local.issuer
-  subject        = local.subject
-  audiences      = ["api://AzureADTokenExchange"]
 }
 
 resource "azurerm_role_assignment" "oidc" {

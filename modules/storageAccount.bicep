@@ -1,4 +1,6 @@
 param stAccName string
+param blobServiceName string
+param blobContainerName string
 
 @allowed([
   'Standard_LRS'
@@ -65,7 +67,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2026-09-01' = {
 
 resource blobService 'Microsoft.Storage/storageAccounts/blobServices@2026-09-01' = {
   parent: storageAccount
-  name: 'default'
+  name: blobServiceName
   properties: {
     isVersioningEnabled: true
     deleteRetentionPolicy: {
@@ -81,7 +83,7 @@ resource blobService 'Microsoft.Storage/storageAccounts/blobServices@2026-09-01'
 
 resource blobContainer 'Microsoft.Storage/storageAccounts/blobServices/containers@2026-09-01' = {
   parent: blobService
-  name: 'tfstate'
+  name: blobContainerName
   properties: {
     publicAccess: 'None'
   }

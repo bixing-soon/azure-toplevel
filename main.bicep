@@ -19,6 +19,8 @@ output resourceGroupName string = rGroupModule.outputs.rGroupName
 
 @description('Storage account names. 3-24 chars, lowercase letters and digits only, globally unique.')
 param stAccNames string[]
+param blobServiceName string
+param blobContainerName string
 param stAccSkuName string
 param stAccKind string
 param stAccAccessTier string
@@ -32,6 +34,8 @@ module stAccModule './modules/storageAccount.bicep' = [for name in stAccNames: {
   ]
   params: {
     stAccName: name
+    blobServiceName: blobServiceName
+    blobContainerName: blobContainerName
     stAccSkuName: stAccSkuName
     stAccKind: stAccKind
     stAccAccessTier: stAccAccessTier

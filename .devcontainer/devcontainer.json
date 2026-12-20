@@ -2,9 +2,13 @@
   "name": "azure-top",
   "build": {
     "dockerfile": "Containerfile",
-    "context": ".",
+    "context": "."
+  },
+  "remoteUser": "vscode",
+  "containerEnv": {
+    "HOME": "/home/vscode"
   },
   "mounts": [
     "type=bind,source=${localEnv:SSH_AUTH_SOCK},target=/.ssh-agent.sock,consistency=cached"
-  ],
+  ]
 }
