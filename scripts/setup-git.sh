@@ -1,6 +1,6 @@
 #!/bin/bash
 
-DIR="/workspaces/email"
+DIR="workspaces/azure-toplevel"
 
 if [[ -z "$SSH_AUTH_SOCK" ]]; then
     echo "Please load the SSH agent so you can push to remote repositories."
